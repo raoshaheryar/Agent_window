@@ -1,0 +1,44 @@
+# Dependencies
+node_modules/
+
+# Playwright generated files
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Debug and temporary files
+*.log
+*.tmp
+
+# Local browser and MCP data
+/.playwright-mcp/
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# Packaged local reports and private test evidence
+/playwright-report.zip
+/reports/signup-login-automation-report.zip
+/reports/private/
+
+# Root application screenshots
+/agentdesk-after-onboarding.png
+/agentdesk-email-screen.png
+/agentdesk-english.png
+/agentdesk-page.png
+# Local Cursor configuration
+/.cursor/
+
+# Additional local screenshots and video evidence
+*.webm
+*.mp4
+**/screenshots/
+**/evidence/
