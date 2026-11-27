@@ -29,6 +29,10 @@ Thumbs.db
 /reports/signup-login-automation-report.zip
 /reports/private/
 
+# Built copy of the public dashboard. Actions publishes this folder to the separate report repository.
+/reports/public/site/
+/reports/public/site.tmp/
+
 # Root application screenshots
 /agentdesk-after-onboarding.png
 /agentdesk-email-screen.png

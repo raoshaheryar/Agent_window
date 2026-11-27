@@ -96,6 +96,16 @@ npm run report
 
 That command runs `playwright show-report`. Treat the report, screenshots, traces, and videos as private output.
 
+## Public dashboard
+
+A separate static dashboard can be published to a public GitHub Pages repository named `AgentDesk-Automation-Report`. The approved summary contains dates, counts, and reviewed content ids. Display text comes from the reviewed catalog in the builder. The private HTML report is not copied.
+
+```bash
+npm run dashboard
+```
+
+That command checks the approved summary and writes a local preview to `reports/public/site/`. Publishing instructions, the allowlist, and the `REPORTS_REPO_TOKEN` secret are documented in `docs/public-dashboard.md`.
+
 ## Continuous integration
 
 GitHub Actions runs on pushes and pull requests to `main` and `master`. The workflow installs dependencies, installs Chromium, and runs only:
@@ -124,9 +134,13 @@ Do not commit `.env` or paste live values into issues, pull requests, or client 
 ```text
 .
 ├── .github/workflows/playwright.yml   # CI job for the @ci examples
+├── .github/workflows/publish-dashboard.yml
+├── docs/public-dashboard.md           # How to publish the sanitized dashboard
 ├── fixtures/                          # Shared Playwright test fixture
 ├── pages/                             # Page objects for the UI flows
-├── reports/                           # Shareable summary; private evidence stays local
+├── reports/public/approved-summary.json
+├── scripts/publish-dashboard.mjs      # Allowlist check and static site builder
+├── scripts/push-public-dashboard.sh   # Actions-only copy to the public report repo
 ├── support/                           # Email allocation, verification, and redaction helpers
 ├── tests/
 │   ├── example.spec.ts                # Public @ci examples

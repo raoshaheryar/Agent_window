@@ -1,0 +1,32 @@
+name: Publish public dashboard
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-public-dashboard
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Validate and publish the sanitized dashboard
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout the private automation repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+
+      - name: Validate, rebuild, and publish the sanitized site
+        env:
+          REPORTS_REPO_TOKEN: ${{ secrets.REPORTS_REPO_TOKEN }}
+        run: bash scripts/push-public-dashboard.sh
