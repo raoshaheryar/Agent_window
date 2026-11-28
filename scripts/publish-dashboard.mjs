@@ -24,7 +24,7 @@ It does not contain the automation source, accounts, or the local HTML report.
 Open the GitHub Pages site for the formatted dashboard.
 `;
 
-const DURATIONS = new Set(['', '2.9m', '48.7s', '1.5m', '6.1m', '3.1m', '12.6s']);
+const DURATIONS = new Set(['', '2.9m', '48.7s', '1.5m', '6.1m', '3.1m', '7.0m', '12.6s']);
 const SCOPE_LABEL = { targeted: 'Targeted run', 'full-suite': 'Full suite' };
 const BANNER = {
   targeted: 'Targeted run. These counts are not a full-suite result.',
@@ -33,13 +33,14 @@ const BANNER = {
 
 const NOTES = {
   'note-headline': 'Chromium only. TC-ON-010 and the new-account journey were selected by name. The other 23 tests in the suite were not run.',
-  'note-history-latest': 'Latest verified run, and the run shown above. Chromium only. The other 23 tests were not run.',
+  'note-history-latest': 'Earlier targeted run on 27 November. Chromium only. Two journeys were selected by name. The other 23 tests were not run.',
   'note-single-pass': 'Single Chromium test. It reached the signed-in application.',
   'note-single-failed': 'Single Chromium test. Playwright reported 1 failed. No duration was printed.',
   'note-mixed': 'Same two Chromium journeys. The new-account journey passed. TC-ON-010 failed.',
   'note-suite-17': 'Last full Chromium suite. 17 other tests passed and are not listed individually. Failure names are the titles recorded in that run.',
   'note-suite-3': 'The application was unavailable. The 3 passes are the two public examples and the synthetic tax-number check. Failure names are the titles recorded in that run.',
   'note-ci': 'Public documentation examples only. This is not an AgentDesk product run.',
+  'note-suite-all-pass': 'Newest verified execution. Full Chromium suite. Every configured Chromium test was executed once. None failed.',
 };
 
 const SUMMARIES = {
@@ -48,6 +49,9 @@ const SUMMARIES = {
   'summary-3': 'The new-account journey reached Overview, signed out, and signed in again.',
   'summary-4': 'Each onboarding screen recorded in those two journeys appeared once, then the run moved to the next screen.',
   'summary-5': 'This targeted run does not replace the last full Chromium suite, which finished earlier the same day with 17 passed and 8 failed.',
+  'summary-6': 'Playwright reported 25 passed and 0 failed in 7.0m.',
+  'summary-7': 'The full Chromium suite covered every test in the project set, including onboarding, authentication, both signed-in journeys, and the synthetic tax-number check.',
+  'summary-8': 'TC-ON-010 and the new-account journey both completed in this same execution.',
 };
 
 const AREAS = {
@@ -63,15 +67,16 @@ const AREAS = {
 };
 
 const RESOLVED = {
-  'resolved-1': ['Completed onboarding screens were not repeated', 'The latest targeted run passed both journeys. Each recorded screen appeared once and the run advanced to the next screen.'],
-  'resolved-2': ['Office and tax-authority steps finished inside both journeys', 'Both journeys in the latest targeted run connected the office program and the tax authority, then continued. Connection values are not included.'],
-  'resolved-3': ['One taxpayer was saved and the journey continued', 'The full suite at 10:14 UTC failed both journeys during taxpayer selection. The latest targeted run saved one selected taxpayer in each journey and continued.'],
-  'resolved-4': ['The new-account journey passed after an earlier failure the same day', 'At 10:21 UTC the new-account journey passed while TC-ON-010 failed. The latest targeted run passed both journeys.'],
+  'resolved-1': ['Completed onboarding screens were not repeated', 'A 27 November targeted run passed both journeys without repeating screens. The 28 November full suite passed every test in the project set.'],
+  'resolved-2': ['Office and tax-authority steps finished inside both journeys', 'Both onboarding journeys connected the office program and the tax authority before continuing. Connection values are not included. The 28 November full suite passed both journeys.'],
+  'resolved-3': ['One taxpayer was saved and the journey continued', 'A full suite at 10:14 UTC on 27 November failed both journeys during taxpayer selection. Later runs saved one selected taxpayer in each journey and continued. The 28 November full suite passed both journeys.'],
+  'resolved-4': ['The new-account journey passed after an earlier failure the same day', 'At 10:21 UTC on 27 November the new-account journey passed while TC-ON-010 failed. Both journeys passed in the 28 November full suite.'],
+  'resolved-5': ['MüşavirPro verify records the integration request', 'TC-ON-010 clicks Verify on the expanded program panel. The POST to the reviewed integration path is captured before success is asserted. The 28 November full suite passed that journey.'],
 };
 
 const OBSERVATIONS = {
-  'observation-1': ['The last full suite is still 17 passed and 8 failed', 'That Chromium suite started at 10:14 UTC and reported 17 passed, 8 failed, and 0 skipped in 6.1m. It has not been repeated after the later fixes.'],
-  'observation-2': ['Welcome, help, and back cases were not in the latest run', 'Those cases are among the 8 failures from the 10:14 UTC suite. The failure titles are the names recorded then. The latest targeted run did not execute them, so this report does not mark them passed.'],
+  'observation-1': ['The latest full suite is 25 passed and 0 failed', 'On 28 November 2026 the full Chromium suite reported 25 passed, 0 failed, and 0 skipped in 7.0m.'],
+  'observation-2': ['An earlier full suite on 27 November reported 8 failures', 'At 10:14 UTC that suite reported 17 passed and 8 failed in 6.1m. That record stays in the history table below.'],
   'observation-3': ['An earlier suite the same day did not open the product', 'The 07:54 UTC Chromium suite reported 3 passed and 22 failed in 3.1m. The 3 passes were the two public examples and the synthetic tax-number check. Signed-out product tests did not reach the welcome step because the application was unavailable.'],
   'observation-4': ['TC-ON-010 failed twice before the passing runs', 'Single-test runs at 10:23 UTC and 10:25 UTC failed. A single-test run at 10:26 UTC passed in 48.7s. The later two-journey run also passed TC-ON-010.'],
   'observation-5': ['The CI workflow does not run the product suite', 'GitHub Actions runs only the two public example tests. On 25 November 2026 those two passed in 12.6s. That result is not AgentDesk product coverage.'],
@@ -118,6 +123,8 @@ const SUMMARY_FIELDS = ['reportDate', 'headline', 'summaryIds', 'scenarioIds', '
 const HEADLINE_FIELDS = ['scope', 'date', 'passed', 'failed', 'skipped', 'total', 'duration', 'noteId'];
 const HISTORY_FIELDS = ['date', 'timeUtc', 'scope', 'labelId', 'passed', 'failed', 'skipped', 'total', 'duration', 'noteId', 'failedScenarioIds', 'passedScenarioIds'];
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const STAMP_JOIN = ' · ';
+const STAMP_MARK = '·';
 const ALLOWED_CAPITALS = new Set([
   'Actions', 'Agent', 'An', 'April', 'At', 'August', 'Automation', 'Back', 'Both', 'Change', 'Chromium',
   'Completed', 'Connection', 'Continue', 'December', 'Desk', 'Digit', 'Duration', 'Each', 'Email', 'Empty',
@@ -182,6 +189,12 @@ h1 {
 }
 .report-date { margin: 0.6rem 0 0; color: #d5e2ee; }
 .mast-meta { display: flex; gap: 0.8rem; align-items: center; margin-top: 1rem; flex-wrap: wrap; }
+.mast-timing { color: #d5e2ee; }
+.scope-line { display: flex; align-items: center; gap: 0.35rem; flex-wrap: wrap; }
+.scope-sep { color: var(--muted); margin: 0 0.35rem; }
+.scope-label { color: var(--ink); font-size: 0.95rem; font-weight: 650; }
+tbody tr.history-current { background: #f8fbf9; }
+tbody tr.history-current td:first-child { box-shadow: inset 3px 0 0 var(--passed); }
 .chip {
   display: inline-block;
   border-radius: 999px;
@@ -290,7 +303,7 @@ const STATIC_TEXT = [
   'Each item is limited to behavior confirmed by a later recorded run.',
   'Remaining observations',
   'Previous execution history',
-  'Newest first. The first row is the run shown at the top of this page.',
+  'Newest first. The first row is the headline execution. Earlier rows with failures are historical records only.',
   'Execution',
   'Scope',
   'Duration',
@@ -339,6 +352,11 @@ const ALLOWED_ATTRIBUTES = new Set([
   'Skipped',
   'Duration',
   'Record',
+  'mast-timing',
+  'scope-line',
+  'scope-sep',
+  'scope-label',
+  'history-current',
 ]);
 
 function fail(code) {
@@ -368,7 +386,7 @@ function assertNoConfidentialText(value, mode = 'prose') {
     /\b(?:screenshot|playwright-report|test-results|error-context)\b/i,
     /\b(?:ghp_|github_pat_|x-access-token:|sk-[A-Za-z0-9]|AKIA|BEGIN [A-Z ]*PRIVATE KEY)/,
     /[A-Za-z0-9_+/]{24,}/,
-    mode === 'readme' ? /[^\p{L}\p{N} .,:'+/$#\n-]/u : /[^\p{L}\p{N} .,:'+/$-]/u,
+    mode === 'readme' ? /[^\p{L}\p{N} .,:'+/$#\n·-]/u : /[^\p{L}\p{N} .,:'+/$·-]/u,
   ];
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) {
     if (/\d{6,}/.test(value)) fail('unsafe-value');
@@ -507,6 +525,29 @@ function formatDate(iso) {
   return `${Number(match[3])} ${MONTHS[Number(match[2]) - 1]} ${match[1]}`;
 }
 
+function executionStamp(date, timeUtc) {
+  const parts = [formatDate(date)];
+  if (timeUtc === '') {
+    parts.push('Time not recorded');
+  } else {
+    parts.push(`${timeUtc} UTC`);
+  }
+  return parts.join(STAMP_JOIN);
+}
+
+function mastTiming(summary) {
+  const { headline } = summary;
+  const newest = summary.history[0];
+  const parts = [formatDate(headline.date)];
+  if (newest && newest.date === headline.date && newest.timeUtc !== '') {
+    parts.push(`${newest.timeUtc} UTC`);
+  }
+  if (headline.duration !== '') {
+    parts.push(headline.duration);
+  }
+  return parts.join(STAMP_JOIN);
+}
+
 function escapeHtml(value) {
   return value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
 }
@@ -525,12 +566,12 @@ function render(summary, catalog) {
     const noun = `${ids.length} ${label} scenario${ids.length === 1 ? '' : 's'} recorded`;
     return `<details><summary>${text(noun)}</summary><ul>${ids.map((id) => `<li>${text(map[id])}</li>`).join('')}</ul></details>`;
   };
-  const historyRows = () => summary.history.map((run) => {
-    const clock = run.timeUtc === '' ? 'Time not recorded' : `${run.timeUtc} UTC`;
+  const historyRows = () => summary.history.map((run, index) => {
     const duration = run.duration === '' ? 'Not printed' : run.duration;
-    return `<tr>
-      <td data-label="Execution">${text(formatDate(run.date))}<span>${text(clock)}</span></td>
-      <td data-label="Scope"><span class="chip chip-${run.scope}">${text(SCOPE_LABEL[run.scope])}</span><strong>${text(catalog.LABELS[run.labelId])}</strong></td>
+    const rowOpen = index === 0 ? '<tr class="history-current">' : '<tr>';
+    return `${rowOpen}
+      <td data-label="Execution">${text(executionStamp(run.date, run.timeUtc))}</td>
+      <td data-label="Scope"><div class="scope-line"><span class="chip chip-${run.scope}">${text(SCOPE_LABEL[run.scope])}</span><span class="scope-sep">${text(STAMP_MARK)}</span><span class="scope-label">${text(catalog.LABELS[run.labelId])}</span></div></td>
       <td data-label="Passed">${text(String(run.passed))}</td>
       <td data-label="Failed">${text(String(run.failed))}</td>
       <td data-label="Skipped">${text(String(run.skipped))}</td>
@@ -538,11 +579,6 @@ function render(summary, catalog) {
       <td data-label="Record">${text(catalog.NOTES[run.noteId])}${scenarioBlock(run.passedScenarioIds, catalog.SCENARIOS, 'passed')}${scenarioBlock(run.failedScenarioIds, catalog.SCENARIOS, 'failed')}</td>
     </tr>`;
   }).join('');
-  const shownWhen = () => (
-    headline.duration === ''
-      ? text(formatDate(headline.date))
-      : `${text(formatDate(headline.date))}<span>${text(headline.duration)}</span>`
-  );
   const html = `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -561,7 +597,9 @@ function render(summary, catalog) {
       <p class="report-date">${text(`Report date ${formatDate(summary.reportDate)}`)}</p>
       <div class="mast-meta">
         <span class="chip chip-${headline.scope}">${text(SCOPE_LABEL[headline.scope])}</span>
-        <span>${shownWhen()}</span>
+        <span class="scope-sep">${text(STAMP_MARK)}</span>
+        <span class="scope-label">${text(catalog.LABELS[summary.history[0].labelId])}</span>
+        <span class="mast-timing">${text(mastTiming(summary))}</span>
       </div>
     </div>
   </header>
@@ -595,7 +633,7 @@ function render(summary, catalog) {
     </section>
     <section>
       <h2>${text('Previous execution history')}</h2>
-      <p class="section-lead">${text('Newest first. The first row is the run shown at the top of this page.')}</p>
+      <p class="section-lead">${text('Newest first. The first row is the headline execution. Earlier rows with failures are historical records only.')}</p>
       <div class="table-scroll">
         <table class="history">
           <thead>

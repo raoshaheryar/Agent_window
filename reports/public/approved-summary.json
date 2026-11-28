@@ -1,16 +1,16 @@
 {
-  "reportDate": "2026-11-27",
+  "reportDate": "2026-11-28",
   "headline": {
-    "scope": "targeted",
-    "date": "2026-11-27",
-    "passed": 2,
+    "scope": "full-suite",
+    "date": "2026-11-28",
+    "passed": 25,
     "failed": 0,
     "skipped": 0,
-    "total": 2,
-    "duration": "2.9m",
-    "noteId": "note-headline"
+    "total": 25,
+    "duration": "7.0m",
+    "noteId": "note-suite-all-pass"
   },
-  "summaryIds": ["summary-1", "summary-2", "summary-3", "summary-4", "summary-5"],
+  "summaryIds": ["summary-6", "summary-7", "summary-8", "summary-2", "summary-3"],
   "scenarioIds": [
     "area-welcome",
     "area-entry",
@@ -22,9 +22,23 @@
     "area-vkn",
     "area-ci"
   ],
-  "resolvedIds": ["resolved-1", "resolved-2", "resolved-3", "resolved-4"],
+  "resolvedIds": ["resolved-5", "resolved-1", "resolved-2", "resolved-3", "resolved-4"],
   "observationIds": ["observation-1", "observation-2", "observation-3", "observation-4", "observation-5"],
   "history": [
+    {
+      "date": "2026-11-28",
+      "timeUtc": "04:49",
+      "scope": "full-suite",
+      "labelId": "label-suite",
+      "passed": 25,
+      "failed": 0,
+      "skipped": 0,
+      "total": 25,
+      "duration": "7.0m",
+      "noteId": "note-suite-all-pass",
+      "failedScenarioIds": [],
+      "passedScenarioIds": []
+    },
     {
       "date": "2026-11-27",
       "timeUtc": "",
